@@ -1,0 +1,188 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-chassis-950: #09090b;
+  --color-chassis-900: #111114;
+  --color-chassis-850: #16161a;
+  --color-chassis-800: #1c1c21;
+  --color-chassis-700: #27272e;
+  --color-chassis-600: #383842;
+
+  --color-pulse-400: #fb923c;
+  --color-pulse-500: #f97316;
+  --color-pulse-600: #ea580c;
+  --color-pulse-700: #c2410c;
+}
+
+:root {
+  color-scheme: dark;
+  --surface-canvas: #09090b;
+  --surface-panel: #111114;
+  --surface-elevated: #18181c;
+  --border-subtle: #27272e;
+  --accent-orange: #f97316;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background-color: var(--surface-canvas);
+  color: #f4f4f5;
+  font-family: var(--font-sans);
+}
+
+/* Precision studio fader styling */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider:focus {
+  outline: none;
+}
+
+input[type="range"].studio-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: #27272e;
+  border: 1px solid #383842;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 20px;
+  border-radius: 3px;
+  margin-top: -8px;
+  background: linear-gradient(180deg, #fb923c 0%, #f97316 55%, #c2410c 100%);
+  border: 1px solid #fed7aa;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(249, 115, 22, 0.35);
+}
+
+input[type="range"].studio-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: #27272e;
+  border: 1px solid #383842;
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 14px;
+  height: 20px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #fb923c 0%, #f97316 55%, #c2410c 100%);
+  border: 1px solid #fed7aa;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+/* Professional DJ Crossfader thumb */
+input[type="range"].dj-crossfader {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+input[type="range"].dj-crossfader:focus {
+  outline: none;
+}
+
+input[type="range"].dj-crossfader::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(249, 115, 22, 0.55) 0%, #1c1c21 50%, rgba(251, 146, 60, 0.55) 100%);
+  border: 1px solid #383842;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+input[type="range"].dj-crossfader::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 30px;
+  border-radius: 4px;
+  margin-top: -12px;
+  background:
+    linear-gradient(90deg, transparent 42%, #f97316 42%, #f97316 58%, transparent 58%),
+    linear-gradient(180deg, #3f3f46 0%, #18181b 50%, #09090b 100%);
+  border: 1.5px solid #f97316;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.85), 0 0 12px rgba(249, 115, 22, 0.3);
+  transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].dj-crossfader::-webkit-slider-thumb:active {
+  transform: scale(1.06);
+}
+
+input[type="range"].dj-crossfader::-moz-range-track {
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(249, 115, 22, 0.55) 0%, #1c1c21 50%, rgba(251, 146, 60, 0.55) 100%);
+  border: 1px solid #383842;
+}
+
+input[type="range"].dj-crossfader::-moz-range-thumb {
+  width: 24px;
+  height: 30px;
+  border-radius: 4px;
+  background:
+    linear-gradient(90deg, transparent 42%, #f97316 42%, #f97316 58%, transparent 58%),
+    linear-gradient(180deg, #3f3f46 0%, #18181b 50%, #09090b 100%);
+  border: 1.5px solid #f97316;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.85);
+}
+
+/* Tactile soundboard pad bevel matching reference screenshot depth */
+.cue-pad-bevel {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.32),
+    0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.cue-pad-bevel:hover {
+  filter: brightness(1.09);
+}
+
+.cue-pad-bevel:active {
+  transform: scale(0.97);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.42),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.cue-pad-active {
+  box-shadow:
+    0 0 0 2.5px #f97316,
+    0 0 16px rgba(249, 115, 22, 0.55),
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* Subtle custom scrollbars for bank overflow / modals */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2e2e36;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f97316;
+}

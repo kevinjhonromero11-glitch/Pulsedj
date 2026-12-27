@@ -1,0 +1,6 @@
+{
+  "name": "PulsePad DJ",
+  "description": "Professional black-and-orange DJ event soundboard and live cue operator dashboard with real-time waveforms, dual-deck crossfading, vibrant 1-click pads, and offline PWA support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
